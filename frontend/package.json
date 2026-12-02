@@ -23,9 +23,9 @@
     "vite": "^7.3.1"
   },
   "allowScripts": {
-    "@parcel/watcher@2.5.6": true,
-    "esbuild@0.27.3": true,
     "fsevents@2.3.3": true,
-    "tify@0.35.0": true
+    "tify@0.35.0": true,
+    "@parcel/watcher@2.6.0": true,
+    "esbuild@0.28.2": true
   }
 }

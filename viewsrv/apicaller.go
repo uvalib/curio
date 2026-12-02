@@ -4,7 +4,6 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"github.com/uvalib/uva-aws-s3-sdk/uva-s3"
 	"io/ioutil"
 	"log"
 	"net"
@@ -25,12 +24,6 @@ type apolloResp struct {
 			Value string
 		}
 	}
-}
-
-// tracksysMetadata contains the basic metadata returned from the Tracksys API
-type tracksysMetadata struct {
-	Title  string
-	Author string
 }
 
 // wslsMetadata contains the Apollo metadata supporting WSLS
@@ -124,32 +117,3 @@ func httpClientWithTimeouts(connTimeout int, readTimeout int) *http.Client {
 
 	return client
 }
-
-// curio s3 session
-var s3Svc uva_s3.UvaS3
-
-func initS3() {
-	var err error
-	// load our AWS s3 helper object
-	s3Svc, err = uva_s3.NewUvaS3(uva_s3.UvaS3Config{Logging: true})
-	if err != nil {
-		log.Fatalf("FATAL ERROR: %s", err.Error())
-	}
-}
-
-func getS3Response(bucket string, key string) ([]byte, error) {
-
-	input := uva_s3.NewUvaS3Object(bucket, key)
-	buffer, err := s3Svc.GetToBuffer(input)
-
-	if err != nil {
-		fmt.Println(err.Error())
-		return nil, err
-	}
-
-	return buffer, nil
-}
-
-//
-// end of file
-//
