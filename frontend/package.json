@@ -14,12 +14,18 @@
     "primevue": "^4.5.4",
     "tify": "^0.35.0",
     "video.js": "^8.23.7",
-    "vue": "^3.5.29",
-    "vue-router": "^5.0.3"
+    "vue": "^3.5.46",
+    "vue-router": "^5.6.0"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^6.0.4",
-    "sass-embedded": "^1.97.3",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "sass-embedded": "^1.108.2",
     "vite": "^7.3.1"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.5.6": true,
+    "esbuild@0.27.3": true,
+    "fsevents@2.3.3": true,
+    "tify@0.35.0": true
   }
 }
