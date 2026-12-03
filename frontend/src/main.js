@@ -1,39 +1,24 @@
-import { createApp } from 'vue'
+import { createApp, markRaw } from 'vue'
 import App from './App.vue'
 import router from './router'
 import { createPinia } from 'pinia'
-import PrimeVue from 'primevue/config'
-import Curio from './assets/theme/curio'
-import TreeTable from 'primevue/treetable'
-import Column from 'primevue/column'
-import Image from 'primevue/image'
-import InputText from 'primevue/inputtext'
-import Button from 'primevue/button'
-import ToastService from 'primevue/toastservice'
-import WaitSpinner from "@/components/WaitSpinner.vue"
-import 'primeicons/primeicons.css'
+import './assets/main.css'
+
 
 const app = createApp(App)
 app.use(router)
 
-app.use(PrimeVue, {
-   theme: {
-      preset: Curio,
-      options: {
-         prefix: 'p',
-         darkModeSelector: '.dpg-dark'
-      }
-   }
-})
-app.use(ToastService)
+// Per some suggestions on vue / pinia git hub issue reports, create and add pinia support LAST
+// and use the chained form of the setup. This to avid problems where the vuew dev tools fail to
+// include pinia in the tools
+app.use(createPinia().use( ({ store }) => {
+   store.router = markRaw(router)
+}))
 
-app.component('WaitSpinner', WaitSpinner)
-app.component('TreeTable',  TreeTable)
-app.component('Column',  Column)
-app.component('Image',  Image)
-app.component('InputText', InputText)
-app.component('Button', Button)
-
-app.use(createPinia())
+// NuxtUI defaulted to LIGHT mode
+import ui from '@nuxt/ui/vue-plugin'
+import { useColorMode } from '@vueuse/core'
+useColorMode().value = 'light'
+app.use(ui)
 
 app.mount('#app')

@@ -1,0 +1,128 @@
+@import './base.css';
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+/* set default styles for tags */
+@layer base {
+   h1 {
+      @apply text-2xl/6 font-bold
+   }
+   h2 {
+      @apply text-xl/6 font-bold
+   }
+   h3 {
+      @apply text-lg/6 font-bold
+   }
+   a {
+      @apply text-brand-blue-alt hover:underline underline-offset-3
+   }
+}
+
+ /* 
+    values here: https://tailwindcss.com/docs/theme#default-theme-variable-reference
+    stuff like colors, fonts, fine sizing, spacing, radius
+    These create utility classes that can be used: <span class="font-sans">hey</span>
+    These utility classes can also be used in vite.cong.js to define global component styling
+ */
+@theme {
+   --font-sans: "franklin-gothic-urw", arial, sans-serif;
+
+   --color-brand-blue-300: #87B9D9;
+   --color-brand-blue-200: #3395D4;
+   --color-brand-blue-100: #0370B7;
+   --color-brand-blue: #232D4B;
+
+   --color-brand-orange-300: #FFEAD6;
+   --color-brand-orange-200: #FFC999;
+   --color-brand-orange-100: #FFB370;
+   --color-brand-orange: #E57200; 
+   --color-brand-orange-A: #B35900;   
+   --color-brand-orange-B: #854200;
+
+   --color-brand-blue-alt-400: #E6F2F7;
+   --color-brand-blue-alt-300: #BFE7F7; 
+   --color-brand-blue-alt-200: #91D8F2;  
+   --color-brand-blue-alt-100: #55C4EC;
+   --color-brand-blue-alt: #007BAC;      
+   --color-brand-blue-alt-A: #005679;     
+   --color-brand-blue-alt-B: #141E3C;     
+
+   --color-brand-teal-200: #C8F2F4;        
+   --color-brand-teal-100: #5BD7DE;
+   --color-brand-teal: #25CAD3;
+   --color-brand-teal-A: #1DA1A8;
+   --color-brand-teal-B: #16777C;
+
+   --color-brand-green-200: #DDEFDC;
+   --color-brand-green-100: #89CC74;
+   --color-brand-green: #62BB46;
+   --color-brand-green-A: #4E9737;
+   --color-brand-green-B: #438030;
+
+   --color-brand-red-100: #FBCFDA;
+   --color-brand-red: #EF3F6B;
+   --color-brand-red-A: #DF1E43;
+   --color-brand-red-B: #B30000;
+
+   --color-brand-yellow-100: #FEF6C8;
+   --color-brand-yellow: #ECC602;
+   --color-brand-yellow-A: #B99C02;
+
+   --color-brand-grey-200: #F1F1F1;
+   --color-brand-grey-100: #DADADA;
+   --color-brand-grey-50: #ADADAD;
+   --color-brand-grey: #808080;
+   --color-brand-grey-A: #4F4F4F;
+   --color-brand-grey-B: #2B2B2B; 
+
+  --color-black: var(--color-brand-grey-B);
+}
+
+:root {
+  --ui-border: var( --color-brand-grey-100 );
+  --ui-border-muted: var( --color-brand-grey-200 );
+  --ui-border-accented: var(--color-brand-grey-B);
+  --ui-border-inverted: var(--color-white);
+ 
+  --ui-radius: 0.25rem;
+
+  --ui-primary: var( --color-brand-blue-100 );
+  --ui-secondary: var(--color-brand-grey-200);
+  --ui-success: var(--color-brand-green-dark);
+  --ui-error: var(--color-brand-red-A);
+
+  --ui-text-dimmed: var(--color-brand-grey);
+  --ui-text-muted: var(--color-brand-grey-A);
+  --ui-text-toned: var(--color-brand-grey-A);
+  --ui-text: var(--color-black);
+  --ui-text-highlighted: var(--ui-color-neutral-900);
+}
+
+/* 
+   these are custom class names that define common groups of tailwind classes 
+   allows reuse of classnames that will all respond glibal theme changes in spacing, color, etc
+*/
+.row-right {
+    @apply flex flex-row flex-nowrap justify-end items-center;
+}
+.row-left {
+    @apply flex flex-row flex-nowrap justify-start;
+}
+.row-between {
+    @apply flex flex-row flex-nowrap justify-between;
+}
+.column {
+    @apply flex flex-col;
+}
+
+#app {
+   margin: 0;
+   padding: 0;
+   font-family: var(--font-sans), arial, sans-serif;
+   -webkit-font-smoothing: antialiased;
+   -moz-osx-font-smoothing: grayscale;
+   background: white;
+   height: 100%;
+   font-size: 16px;
+}
+
