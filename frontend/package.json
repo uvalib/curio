@@ -11,7 +11,7 @@
     "@vueuse/core": "^15.1.0",
     "pinia": "^4.1.0",
     "tailwindcss": "^4.3.5",
-    "tify": "^0.35.0",
+    "tify": "^0.36.2",
     "video.js": "^8.23.7",
     "vue": "^3.5.47",
     "vue-router": "^5.6.1"
